@@ -1,0 +1,318 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─────────────────────────────────────────────────────────────
+   LUMINARY — Global Styles & Design Token System
+   Premium cinematic entertainment discovery platform
+   ───────────────────────────────────────────────────────────── */
+
+/* ── Google Fonts Import ──────────────────────────────────── */
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,300;1,9..40,400&family=JetBrains+Mono:wght@400;500&display=swap');
+
+/* ── Design Token Definitions ─────────────────────────────── */
+@layer base {
+  :root {
+    /* Dark theme is default */
+
+    /* Surface scale — near-black with very subtle warm tint */
+    --surface-0: 220 14% 5%;      /* #0b0c0f — deepest black */
+    --surface-1: 220 13% 8%;      /* #111318 — base background */
+    --surface-2: 220 12% 11%;     /* #171920 — card backgrounds */
+    --surface-3: 220 11% 16%;     /* #20232b — elevated elements */
+    --surface-4: 220 10% 22%;     /* #30333d — borders, dividers */
+
+    /* Background / Foreground (Shadcn compatibility) */
+    --background: 220 13% 8%;
+    --foreground: 220 10% 92%;
+
+    /* Primary — warm amber/gold (cinematic feel) */
+    --primary: 38 80% 62%;              /* #e8a84a */
+    --primary-foreground: 220 14% 5%;
+    --primary-subtle: 38 80% 62% / 0.08;
+    --primary-muted: 38 40% 30%;
+
+    /* Secondary — cool blue-gray */
+    --secondary: 220 15% 25%;
+    --secondary-foreground: 220 10% 85%;
+
+    /* Semantic */
+    --muted: 220 12% 15%;
+    --muted-foreground: 220 8% 52%;
+    --accent: 220 12% 15%;
+    --accent-foreground: 220 10% 92%;
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 220 10% 18%;
+    --input: 220 10% 18%;
+    --ring: 38 80% 62%;
+
+    /* Card */
+    --card: 220 12% 10%;
+    --card-foreground: 220 10% 92%;
+
+    /* Popover */
+    --popover: 220 12% 10%;
+    --popover-foreground: 220 10% 92%;
+
+    /* Border radius base */
+    --radius: 0.5rem;
+
+    /* Navbar height (CSS var for consistent offset) */
+    --nav-height: 4rem;
+
+    /* Content category colors */
+    --category-anime:    350 70% 60%;   /* warm rose */
+    --category-movies:   220 70% 62%;   /* cool blue */
+    --category-books:    145 50% 52%;   /* forest green */
+    --category-games:    270 65% 65%;   /* violet */
+    --category-podcasts: 25 75% 58%;    /* warm orange */
+
+    /* Font variables */
+    --font-display: 'Cormorant Garamond', Georgia, serif;
+    --font-body: 'DM Sans', system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+  }
+
+  /* Light theme override (prepared, not default) */
+  .light {
+    --surface-0: 0 0% 100%;
+    --surface-1: 220 20% 97%;
+    --surface-2: 220 16% 93%;
+    --surface-3: 220 13% 88%;
+    --surface-4: 220 10% 80%;
+
+    --background: 220 20% 97%;
+    --foreground: 220 14% 10%;
+
+    --primary: 38 80% 48%;
+    --primary-foreground: 0 0% 100%;
+    --primary-subtle: 38 80% 48% / 0.08;
+    --primary-muted: 38 40% 75%;
+
+    --secondary: 220 15% 90%;
+    --secondary-foreground: 220 14% 15%;
+
+    --muted: 220 12% 92%;
+    --muted-foreground: 220 8% 45%;
+    --accent: 220 12% 92%;
+    --accent-foreground: 220 14% 10%;
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 220 13% 85%;
+    --input: 220 13% 85%;
+    --ring: 38 80% 48%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 220 14% 10%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 14% 10%;
+  }
+}
+
+/* ── Base Element Resets & Global Styles ──────────────────── */
+@layer base {
+  * {
+    @apply border-border;
+    box-sizing: border-box;
+  }
+
+  html {
+    @apply scroll-smooth;
+    text-size-adjust: 100%;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body;
+    font-feature-settings: 'rlig' 1, 'calt' 1, 'kern' 1;
+    min-height: 100dvh;
+    overflow-x: hidden;
+    background-color: hsl(var(--surface-1));
+  }
+
+  /* Focus styles */
+  :focus-visible {
+    @apply outline-none ring-2 ring-ring ring-offset-2 ring-offset-background;
+  }
+
+  /* Selection */
+  ::selection {
+    background-color: hsl(var(--primary) / 0.25);
+    color: hsl(var(--foreground));
+  }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: hsl(var(--surface-1));
+  }
+  ::-webkit-scrollbar-thumb {
+    background: hsl(var(--surface-4));
+    border-radius: 3px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: hsl(var(--muted-foreground) / 0.5);
+  }
+
+  /* Typography defaults */
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display tracking-tight;
+    font-feature-settings: 'kern' 1, 'liga' 1;
+  }
+
+  p {
+    @apply leading-relaxed;
+  }
+
+  a {
+    @apply transition-colors duration-200;
+  }
+
+  code {
+    @apply font-mono;
+  }
+
+  img, video {
+    @apply max-w-full;
+    height: auto;
+  }
+}
+
+/* ── Component Layer ──────────────────────────────────────── */
+@layer components {
+  /* Container system */
+  .container-narrow {
+    @apply mx-auto w-full max-w-3xl px-4 sm:px-6;
+  }
+  .container-standard {
+    @apply mx-auto w-full max-w-5xl px-4 sm:px-6 lg:px-8;
+  }
+  .container-wide {
+    @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+  .container-full {
+    @apply mx-auto w-full px-4 sm:px-6 lg:px-8;
+  }
+
+  /* Section spacing */
+  .section-pad {
+    @apply py-16 md:py-24 lg:py-32;
+  }
+  .section-pad-sm {
+    @apply py-10 md:py-16 lg:py-20;
+  }
+
+  /* Divider */
+  .divider {
+    @apply border-t border-border;
+  }
+
+  /* Glass card */
+  .glass {
+    background: hsl(var(--surface-2) / 0.6);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid hsl(var(--border) / 0.6);
+  }
+
+  .glass-strong {
+    background: hsl(var(--surface-2) / 0.85);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border: 1px solid hsl(var(--border) / 0.8);
+  }
+
+  /* Skeleton loader */
+  .skeleton {
+    @apply bg-surface-3 rounded animate-pulse-subtle;
+    background-image: linear-gradient(
+      90deg,
+      hsl(var(--surface-3)) 0%,
+      hsl(var(--surface-4)) 50%,
+      hsl(var(--surface-3)) 100%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 2s linear infinite;
+  }
+
+  /* Content card base */
+  .content-card {
+    @apply relative overflow-hidden rounded-xl bg-card border border-border
+           transition-all duration-300 ease-out
+           hover:border-primary/30 hover:shadow-card-hover;
+  }
+
+  /* Nav link */
+  .nav-link {
+    @apply text-sm font-medium text-muted-foreground transition-colors duration-200
+           hover:text-foreground;
+  }
+
+  .nav-link-active {
+    @apply text-foreground;
+  }
+
+  /* Badge */
+  .badge {
+    @apply inline-flex items-center gap-1 rounded-full px-2.5 py-0.5
+           text-2xs font-medium uppercase tracking-wider;
+  }
+}
+
+/* ── Utility Layer ────────────────────────────────────────── */
+@layer utilities {
+  /* Text gradient presets */
+  .text-gradient-gold {
+    @apply text-gradient;
+    background-image: linear-gradient(135deg, hsl(38 80% 75%), hsl(38 80% 50%));
+  }
+
+  .text-gradient-silver {
+    @apply text-gradient;
+    background-image: linear-gradient(135deg, hsl(220 10% 90%), hsl(220 10% 60%));
+  }
+
+  .text-gradient-aurora {
+    @apply text-gradient;
+    background-image: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--category-anime)));
+  }
+
+  /* Background overlays */
+  .overlay-dark {
+    background: linear-gradient(to top, hsl(var(--surface-0)) 0%, transparent 100%);
+  }
+
+  .overlay-cinematic {
+    background: radial-gradient(ellipse at center, transparent 0%, hsl(var(--surface-0) / 0.8) 100%);
+  }
+
+  /* Noise texture overlay */
+  .noise-overlay::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    opacity: 0.025;
+    pointer-events: none;
+  }
+
+  /* Fluid type utilities */
+  .text-fluid-sm { font-size: clamp(0.875rem, 1.5vw, 1rem); }
+  .text-fluid-md { font-size: clamp(1rem, 2vw, 1.25rem); }
+  .text-fluid-lg { font-size: clamp(1.25rem, 3vw, 1.75rem); }
+  .text-fluid-xl { font-size: clamp(1.75rem, 4vw, 2.5rem); }
+
+  /* Safe area padding for mobile */
+  .safe-top    { padding-top:    env(safe-area-inset-top); }
+  .safe-bottom { padding-bottom: env(safe-area-inset-bottom); }
+  .safe-left   { padding-left:   env(safe-area-inset-left); }
+  .safe-right  { padding-right:  env(safe-area-inset-right); }
+
+  /* Truncation helpers */
+  .line-clamp-2 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .line-clamp-3 { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+}
